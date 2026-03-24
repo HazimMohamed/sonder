@@ -1,0 +1,33 @@
+# Secrets
+.env
+
+# Save files
+dungeon_save.json
+dungeon_save.debug_*.json
+
+# Debug logs
+logs/
+dungeon.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Node
+node_modules/
+web/dist/
+web/.vite/
+
+# Test cache
+.pytest_cache/
+.coverage
+
+# Screenshots (dev artifacts)
+Screenshot*.png
+
+# OS
+.DS_Store
+Thumbs.db

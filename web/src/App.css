@@ -1,0 +1,292 @@
+/* ── CSS Custom Properties ─────────────────────────────────────────────────── */
+:root {
+  --bg: #0d0d17;
+  --bg-panel: #141420;
+  --border: #3d3d5c;
+  --text: #c8c8e0;
+  --text-dim: #5a5a7a;
+  --green: #39d353;
+  --gold: #fbbf24;
+  --cyan: #22d3ee;
+  --red: #ef4444;
+}
+
+/* ── Reset / Base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* ── NES.css Dark Theme Overrides ──────────────────────────────────────────── */
+.nes-container {
+  background: var(--bg-panel) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  font-family: 'VT323', monospace !important;
+}
+
+.nes-container.is-dark {
+  background: var(--bg-panel) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+.nes-container.with-title > .title {
+  background: var(--bg-panel) !important;
+  color: var(--gold) !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 9px !important;
+}
+
+/* NES container inner shadow pixels — recolor to dark */
+.nes-container::after,
+.nes-container::before {
+  border-color: var(--border) !important;
+}
+
+/* ── NES.css Progress Bar ──────────────────────────────────────────────────── */
+.nes-progress {
+  height: 18px !important;
+  width: 100%;
+  display: block;
+}
+
+progress.nes-progress {
+  border: none;
+}
+
+/* ── NES.css Button Overrides ──────────────────────────────────────────────── */
+.nes-btn {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 8px !important;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Action picker buttons use VT323 at a readable size */
+.nes-btn.picker-btn {
+  font-family: 'VT323', monospace !important;
+  font-size: 20px !important;
+  white-space: normal !important;
+  line-height: 1.3 !important;
+}
+
+/* TYPE YOUR OWN — black text on gold */
+.nes-btn.picker-custom {
+  font-family: 'VT323', monospace !important;
+  font-size: 20px !important;
+  background-color: var(--gold) !important;
+  color: #000 !important;
+  line-height: 1.3 !important;
+}
+
+.nes-btn.is-primary {
+  background-color: #209cee !important;
+  color: #fff !important;
+}
+
+.nes-btn.is-success {
+  background-color: var(--green) !important;
+  color: #000 !important;
+}
+
+.nes-btn.is-error {
+  background-color: var(--red) !important;
+  color: #fff !important;
+}
+
+.nes-btn.is-disabled,
+.nes-btn:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+/* ── NES.css Input ─────────────────────────────────────────────────────────── */
+.nes-input {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  font-family: 'VT323', monospace !important;
+  font-size: 20px !important;
+}
+
+.nes-input:focus {
+  border-color: var(--cyan) !important;
+  outline: none;
+}
+
+/* ── Blinking Cursor ───────────────────────────────────────────────────────── */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.blink-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+/* ── Blink select text ─────────────────────────────────────────────────────── */
+@keyframes blink-slow {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0; }
+}
+
+.blink-select {
+  animation: blink-slow 1.4s step-end infinite;
+}
+
+/* ── Slide-up animation for action picker ──────────────────────────────────── */
+@keyframes slide-up {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-up {
+  animation: slide-up 0.2s ease-out forwards;
+}
+
+/* ── Utility: Press Start 2P headings ──────────────────────────────────────── */
+.font-pixel {
+  font-family: 'Press Start 2P', monospace;
+}
+
+.font-mono {
+  font-family: 'VT323', monospace;
+}
+
+/* ── Colour helpers ────────────────────────────────────────────────────────── */
+.text-green { color: var(--green); }
+.text-gold  { color: var(--gold);  }
+.text-cyan  { color: var(--cyan);  }
+.text-red   { color: var(--red);   }
+.text-dim   { color: var(--text-dim); }
+
+/* ── Pixel scrollbar ───────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  box-shadow:
+    inset 4px 0 0 var(--border),
+    inset -4px 0 0 var(--border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  box-shadow:
+    inset 4px 4px 0 #5a5a8a,
+    inset -4px -4px 0 #1a1a30;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a5a8a;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg);
+}
+
+/* ── Mobile: collapsible party panel ───────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .char-panel-desktop {
+    display: none;
+  }
+}
+
+@media (min-width: 1001px) {
+  .party-fab,
+  .party-drawer-overlay {
+    display: none !important;
+  }
+}
+
+.party-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  border: 2px solid var(--border);
+  color: var(--cyan);
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+.party-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 200;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.party-drawer {
+  width: 280px;
+  height: 100%;
+  background: var(--bg-panel);
+  border-left: 2px solid var(--border);
+  overflow-y: auto;
+  position: relative;
+  padding: 8px;
+}
+
+.party-drawer-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+  z-index: 1;
+}
+
+.game-grid {
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+@media (max-width: 1000px) {
+  .game-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

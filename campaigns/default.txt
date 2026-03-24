@@ -1,0 +1,13 @@
+# Placeholder campaign — replace with a real one!
+# See: https://yochaigal.itch.io/trouble-in-twin-lakes (CC-BY-SA 4.0) or any
+# text-format adventure you own. Drop the file in alembic/campaigns/ and pass
+# the loaded string as campaign_guide= to DungeonRoom.
+
+A classic dungeon delve. An ancient ruin has surfaced at the edge of town after
+weeks of tremors. Strange lights and sounds have been reported. A local villager
+went missing three days ago. The party has been hired to investigate.
+
+The ruin has three levels: crumbling entry hall, an experimental mid-level, and
+a sealed vault at the bottom. Something old and dangerous stirs inside.
+
+Tone: dangerous but fair. Reward creative thinking. Dark humour welcome.
